@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Fișă de anamneză osteopatică</title>
+<meta name="claude:search" content="Ghid de anamneză osteopatică pentru terapeut, în română: întrebări pe secțiuni (consimțământ, date fizice, stil de viață, patologii, medicație, aparate și sisteme, red flags, motivul consultației). Bifezi răspunsurile, iar panoul de atenție adună automat semnalele de alarmă și avertismentele de medicație. Include o hartă a corpului pe care marchezi zonele dureroase cu note.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Serif:wght@500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: clinical, calm, quick to scan mid-consultation
+   IDEA: the paper intake sheet on a clipboard, with a margin column of alarms
+   PICTURE: the form itself plus a front/back body chart for marking pain
+   COLOUR and TYPE: white sheet, ink blue, alarm red, amber for warnings; Plex Serif titles, Plex Sans body
+   LAYOUT: left section index, one calm form column, sticky alarm column right; stacks on phone */
+:root{color-scheme:light dark;
+--bg:light-dark(#eef1f4,#111418);--sheet:light-dark(#ffffff,#1a1f25);--ink:light-dark(#16202b,#e6ebf0);
+--mute:light-dark(#5b6876,#98a4b1);--line:light-dark(#d9dfe5,#2c343d);--blue:light-dark(#1f4e79,#8dbbe6);
+--blue-bg:light-dark(#e6eef6,#1d2b3a);--red:light-dark(#c4261d,#ff7a70);--red-bg:light-dark(#fdecea,#3a1d1b);
+--amb:light-dark(#9a5b00,#f0b45a);--amb-bg:light-dark(#fff4e0,#3a2c15);--prop:light-dark(#7a5bb5,#b9a1ea)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "IBM Plex Sans",system-ui,sans-serif;overflow-x:clip}
+html{scroll-padding-top:20px;scroll-behavior:smooth}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+h1,h2{font-family:"IBM Plex Serif",Georgia,serif;font-weight:600;line-height:1.1;margin:0;text-wrap:balance}
+h1{font-size:clamp(28px,4vw,40px)}h2{font-size:23px}
+h3{font-size:16px;margin:18px 0 6px;color:var(--blue)}
+.wrap{display:grid;grid-template-columns:200px minmax(0,1fr) 290px;gap:24px;max-width:1300px;margin:0 auto;padding:24px max(3vw,14px) 80px}
+header{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:12px 24px;align-items:end;justify-content:space-between}
+header p{margin:6px 0 0;color:var(--mute);max-width:62ch}
+.btn{font:inherit;font-size:15px;min-height:44px;padding:8px 16px;border-radius:8px;border:1px solid var(--line);background:var(--sheet);color:var(--ink);cursor:pointer}
+.btn:hover{border-color:var(--blue)}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+nav{position:sticky;top:16px;align-self:start;display:flex;flex-direction:column;gap:2px}
+nav a{display:flex;justify-content:space-between;gap:8px;padding:7px 10px;border-radius:6px;color:var(--ink);text-decoration:none;font-size:14px}
+nav a:hover{background:var(--sheet)}
+nav a i{font-style:normal;font-size:12px;font-weight:700;color:#fff;background:var(--red);border-radius:9px;padding:0 6px;align-self:center}
+nav a i.w{background:var(--amb)}
+main{display:flex;flex-direction:column;gap:18px}
+section{background:var(--sheet);border:1px solid var(--line);border-radius:12px;padding:20px clamp(16px,3vw,28px) 22px}
+section>.sub{color:var(--mute);margin:6px 0 4px;font-size:15px}
+.f{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:6px 16px;align-items:center;padding:10px 0;border-top:1px solid var(--line)}
+.f:first-of-type{border-top:0}
+.f.full{grid-template-columns:1fr}
+.f>label,.f>.lb{font-size:15px}
+.f.on-red{background:linear-gradient(90deg,var(--red-bg),transparent 80%);margin-inline:-12px;padding-inline:12px;border-radius:6px}
+.f.on-warn{background:linear-gradient(90deg,var(--amb-bg),transparent 80%);margin-inline:-12px;padding-inline:12px;border-radius:6px}
+.hint{grid-column:1/-1;font-size:13.5px;color:var(--mute);margin-top:-2px}
+.p{font-size:12px;color:var(--prop);border:1px dashed var(--prop);border-radius:4px;padding:0 4px;margin-left:6px;white-space:nowrap;cursor:help}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips button{font:inherit;font-size:14.5px;min-height:40px;padding:6px 13px;border-radius:20px;border:1px solid var(--line);background:transparent;color:var(--ink);cursor:pointer}
+.chips button[aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:light-dark(#fff,#0e1620)}
+.chips button.r[aria-pressed=true]{background:var(--red);border-color:var(--red);color:#fff}
+input,textarea,select{font:inherit;font-size:16px;color:var(--ink);background:transparent;border:1px solid var(--line);border-radius:8px;padding:9px 11px;width:100%;min-height:44px}
+textarea{min-height:76px;resize:vertical}
+.num{display:flex;gap:8px;align-items:center}.num input{max-width:130px}.num span{color:var(--mute);white-space:nowrap;font-size:14px}
+.calc{font-weight:600;color:var(--blue);white-space:nowrap}
+.scale{display:grid;grid-template-columns:repeat(11,minmax(0,1fr));gap:3px;max-width:460px}
+.scale button{font:inherit;width:100%;height:42px;padding:0;border-radius:8px;border:1px solid var(--line);background:transparent;color:var(--ink);cursor:pointer;font-size:15px}
+.scale button[aria-pressed=true]{color:#fff;border-color:transparent}
+.note{background:var(--blue-bg);border-radius:8px;padding:10px 14px;font-size:14.5px;margin:10px 0 4px}
+.grp{border-top:2px solid var(--line);margin-top:8px}
+aside{position:sticky;top:16px;align-self:start;max-height:calc(100vh - 32px);overflow:auto;background:var(--sheet);border:1px solid var(--line);border-radius:12px;padding:16px}
+aside h2{font-size:19px;margin-bottom:8px}
+aside .empty{color:var(--mute);font-size:14.5px}
+.al{display:block;width:100%;text-align:left;font:inherit;font-size:14px;line-height:1.4;padding:9px 11px;margin-top:8px;border-radius:8px;border:0;border-left:4px solid var(--red);background:var(--red-bg);color:var(--ink);cursor:pointer}
+.al b{display:block;font-size:13px;color:var(--red)}
+.al.w{border-left-color:var(--amb);background:var(--amb-bg)}.al.w b{color:var(--amb)}
+.al.i{border-left-color:var(--blue);background:var(--blue-bg)}.al.i b{color:var(--blue)}
+.body{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:10px}
+.body figure{margin:0;text-align:center}.body figcaption{font-size:13px;color:var(--mute)}
+.body svg{width:100%;max-width:230px;height:auto}
+.body .pt{fill:light-dark(#e4e9ee,#2a323b);stroke:light-dark(#9aa7b4,#56626e);stroke-width:1.2;cursor:pointer;transition:fill .15s}
+.body .pt:hover{fill:light-dark(#c9d7e5,#3b4a5a)}
+.body .pt.sel,.body .pt.sel:hover{fill:var(--red);stroke:var(--red)}
+.body text{font:600 11px "IBM Plex Sans",sans-serif;fill:var(--mute)}
+#zones{display:flex;flex-direction:column;gap:8px;margin-top:12px}
+#zones .z{display:grid;grid-template-columns:150px minmax(0,1fr) 44px;gap:8px;align-items:center}
+#zones .z b{font-size:14px}
+#zones .x{min-height:44px;border:1px solid var(--line);background:transparent;color:var(--mute);border-radius:8px;cursor:pointer;font-size:18px}
+.legend{font-size:13px;color:var(--mute);margin:0}
+@media(max-width:1080px){.wrap{grid-template-columns:minmax(0,1fr) 270px}nav{grid-column:1/-1;position:static;flex-direction:row;overflow-x:auto;gap:4px}nav a{flex:none;background:var(--sheet)}}
+@media(max-width:760px){.wrap{grid-template-columns:minmax(0,1fr)}aside{position:static;max-height:none;order:-1}header{order:-2}nav{order:-1}.f{grid-template-columns:1fr}#zones .z{grid-template-columns:minmax(0,1fr) 44px}#zones .z b{grid-column:1/-1}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+<div>
+<h1>Fișă de anamneză osteopatică</h1>
+<p>Ghid de interogare pentru terapeut, în ordinea din curs (Modul 1, anul 5). Red flags și avertismentele de medicație apar automat în panoul din dreapta.</p>
+<p class="legend">Răspunsurile nu se salvează: reîncărcarea paginii golește fișa. <span class="p" style="margin:0">propunere</span> = adăugat de mine, nu apare în curs.</p>
+</div>
+<button class="btn" id="reset" type="button">Golește fișa</button>
+</header>
+<nav id="nav" aria-label="Secțiuni"></nav>
+<main id="main"></main>
+<aside aria-live="polite"><h2>Atenție</h2><div id="alerts"></div></aside>
+</div>
+<script>
+{
+const YN=['Da','Nu'];
+const RED='red',W='warn',I='info';
+const NEURO='Trimitere la neurolog înainte de orice tratament.';
+/* t: yn | chips | multi | text | area | num | date | scale | bp | body | note
+   fl: {val:[nivel,mesaj]} pentru yn/chips; fo: {opțiune:[nivel,mesaj]} pentru multi; p: propunere */
+const SECTIONS=[
+{id:'consimtamant',t:'Consimțământ și GDPR',sub:'Se semnează înainte de anamneză. Pentru minori semnează părinții.',f:[
+ {id:'c_trat',l:'Consimțământ informat pentru tratament semnat',t:'yn',fl:{Nu:[W,'Consimțământul pentru tratament nu e semnat.']}},
+ {id:'c_gdpr',l:'Formular GDPR semnat',t:'yn',fl:{Nu:[W,'Formularul GDPR nu e semnat.']}},
+ {id:'c_minor',l:'Pacient minor',t:'yn',fl:{Da:[I,'Pacient minor: consimțământul se semnează de părinte sau tutore.']}},
+ {id:'c_pret',l:'Prețul tratamentului a fost comunicat și trecut în consimțământ',t:'yn'},
+ {id:'c_int',l:'Sunt necesare tehnici interne (intraorale, intravaginale, intraanale)?',t:'yn',fl:{Da:[W,'Tehnicile interne trebuie specificate explicit în consimțământ („Am luat la cunoștință că… sunt de acord să…”).']}},
+ {t:'note',l:'De specificat în consimțământ: osteopatul nu este medic, nu prescrie medicamente și nu este autorizat să modifice sau să întrerupă medicația prescrisă.'}]},
+{id:'date',t:'Date generale și fizice',f:[
+ {id:'d_nume',l:'Nume sau inițiale',t:'text'},
+ {id:'d_nast',l:'Data nașterii',t:'date'},
+ {id:'d_sex',l:'Sex',t:'chips',o:['Feminin','Masculin'],p:1},
+ {id:'d_greut',l:'Greutate',t:'num',u:'kg'},
+ {id:'d_inalt',l:'Înălțime',t:'num',u:'cm'},
+ {id:'d_imc',l:'IMC (calculat)',t:'calc',p:1},
+ {id:'d_ta',l:'Tensiune arterială',t:'bp',h:'Dacă acuză cefalee, e bine de verificat tensiunea, să vedem dacă e hipertensiv.'},
+ {id:'d_fc',l:'Frecvență cardiacă',t:'num',u:'bătăi/min'},
+ {id:'d_circ',l:'Circumferință abdominală',t:'num',u:'cm'}]},
+{id:'stil',t:'Stil de viață',sub:'Ca să identificăm factorii de stil de viață care l-au adus în punctul în care a apărut simptomatologia. Somnul e cel mai important!',f:[
+ {id:'s_fum',l:'Fumează?',t:'chips',o:['Nu','Da','Fost fumător']},
+ {id:'s_alc',l:'Alcool',t:'chips',o:['Nu','Ocazional','Da']},
+ {id:'s_somn',l:'Câte ore doarme pe noapte?',t:'num',u:'ore'},
+ {id:'s_somnc',l:'Calitatea somnului',t:'chips',o:['Bună','Medie','Slabă']},
+ {id:'s_sed',l:'Câte ore de sedentarism pe zi?',t:'num',u:'ore/zi'},
+ {id:'s_prof',l:'Profesia',t:'text'},
+ {id:'s_sport',l:'Ce sport sau activitate fizică face?',t:'text'},
+ {id:'s_alim',l:'Ce tip de alimentație are?',t:'text'}]},
+{id:'patologii',t:'Patologii și antecedente',sub:'„Vă știți cu…?” Pacienții nu ne spun singuri celelalte probleme în afară de cele pentru care au venit.',f:[
+ {id:'p_list',l:'Patologii cunoscute',t:'multi',o:['Epilepsie','Depresie','Anxietate','Tumori / cancer','Hepatite','Probleme renale','Diabet','Boli autoimune','Lipoame','Hemoroizi','Alte patologii cronice'],
+  fo:{'Tumori / cancer':[W,'Antecedente oncologice: atenție la durerile nocturne și la scăderea în greutate.'],'Boli autoimune':[I,'Boală autoimună: dacă nu o cunoști, documentează-te înainte de tratament.']}},
+ {id:'p_diab',l:'Dacă are diabet, ce tip?',t:'chips',o:['Tip 1','Tip 2','Gestațional','Altul']},
+ {id:'p_det',l:'Detalii (de când, tratament, evoluție)',t:'area'},
+ {id:'p_chir',l:'Intervenții chirurgicale (ce, când)',t:'area',h:'Ex.: colecistectomie, apendicectomie, cezariană.'},
+ {id:'p_traum',l:'Traumatisme (ce, când)',t:'area'},
+ {id:'p_fam',l:'Istoric familial',t:'area'}]},
+{id:'alergii',t:'Alergii',f:[
+ {id:'a_tip',l:'Suferă de alergii?',t:'multi',o:['Nu','Medicamente','Alimentare','Metale','Altele']},
+ {id:'a_det',l:'La ce anume?',t:'text'}]},
+{id:'medicatie',t:'Medicație',sub:'Osteopatul nu modifică și nu întrerupe medicația. Notăm tot ce ia pacientul.',f:[
+ {id:'m_cls',l:'Ia vreuna dintre acestea?',t:'multi',o:['Anticoagulante','Antiagregante','Corticosteroizi','Statine','Ozempic / Mounjaro (GLP-1)'],
+  fo:{'Anticoagulante':[W,'ATENȚIE: anticoagulante.'],'Antiagregante':[W,'ATENȚIE: antiagregante.'],
+   'Corticosteroizi':[W,'Corticosteroizi: toată simptomatologia poate fi mascată.'],
+   'Statine':[W,'Statine: pot da dureri difuze în tot corpul.'],
+   'Ozempic / Mounjaro (GLP-1)':[W,'Ozempic / Mounjaro: atenție la durerile lombare oculte (posibilă origine pancreatică).']}},
+ {id:'m_lista',l:'Lista completă a medicamentelor (denumire, doză)',t:'area'}]},
+{id:'dispozitive',t:'Proteze și dispozitive medicale',f:[
+ {id:'x_tip',l:'Are proteze sau dispozitive medicale?',t:'multi',o:['Nu','Pacemaker','Proteză articulară','Alte implanturi','Altele'],
+  fo:{'Pacemaker':[W,'Pacient cu pacemaker.'],'Proteză articulară':[I,'Proteză articulară: notează localizarea și data.']}},
+ {id:'x_det',l:'Unde, de când',t:'text'}]},
+{id:'investigatii',t:'Investigații și tratamente anterioare',sub:'Ne uităm la toate rezultatele paraclinice și citim scrisorile medicale.',f:[
+ {id:'i_imag',l:'RMN, radiografii, alte imagistici (ce, când, rezultat)',t:'area'},
+ {id:'i_scris',l:'Scrisori medicale și analize',t:'area'},
+ {id:'i_trat',l:'Tratamente anterioare și rezultatele lor',t:'area'},
+ {id:'i_hernie',l:'RMN cu hernie cu expulzie importantă sau în poziție particulară?',t:'yn',fl:{Da:[W,'Hernie cu expulzie importantă: spune-i pacientului deschis și ia în calcul trimiterea la neurochirurg.']}}]},
+{id:'sisteme',t:'Aparate și sisteme',sub:'Interogăm pacientul aparat cu aparat.',f:[
+ {t:'h',l:'Cardiovascular'},
+ {id:'y_aorta',l:'Dilatație de aortă ascendentă?',t:'yn',fl:{Da:[RED,'Dilatație de aortă ascendentă.']}},
+ {id:'y_cv',l:'Alte probleme cardiovasculare',t:'text'},
+ {t:'h',l:'Respirator'},
+ {id:'y_pneum',l:'Pneumonii în antecedente?',t:'yn'},
+ {id:'y_resp',l:'Alte probleme respiratorii',t:'text'},
+ {t:'h',l:'Neurologic'},
+ {id:'y_forta',l:'Ați pierdut forța sau sensibilitatea într-o anumită zonă a corpului?',t:'yn',fl:{Da:[RED,'Pierdere de forță sau sensibilitate. '+NEURO]}},
+ {id:'y_ech',l:'Aveți sau ați avut tulburări de echilibru? Vertij?',t:'yn',fl:{Da:[RED,'Tulburări de echilibru sau vertij.']}},
+ {id:'y_vedere',l:'V-a scăzut brusc vederea sau ați avut diplopie?',t:'yn',fl:{Da:[RED,'Scădere bruscă a vederii sau diplopie. '+NEURO]}},
+ {t:'h',l:'Musculoscheletal'},
+ {id:'y_alte',l:'Ați avut dureri și în alte părți ale corpului în afară de cele pentru care ați venit?',t:'yn'},
+ {id:'y_dif',l:'Aveți dureri difuze în tot corpul?',t:'yn',fl:{Da:[W,'Dureri difuze: verifică dacă ia statine.']}},
+ {t:'h',l:'Digestiv'},
+ {id:'y_ars',l:'Aveți arsuri?',t:'yn'},
+ {id:'y_disf',l:'Vă e greu să înghițiți?',t:'yn',fl:{Da:[W,'Disfagie.'],},p:1},
+ {id:'y_abd',l:'Aveți dureri de burtă?',t:'yn'},
+ {id:'y_tranz',l:'Mergeți regulat la baie?',t:'yn'},
+ {id:'y_scaun',l:'Scaunul este moale sau lichid?',t:'yn'},
+ {t:'h',l:'Urinar și renal'},
+ {id:'y_cist',l:'Ați avut cistite?',t:'yn'},
+ {id:'y_ren',l:'Probleme renale, pietre la rinichi sau colici renale?',t:'yn'},
+ {t:'h',l:'Reproductiv'},
+ {id:'y_repr',l:'Observații',t:'text'},
+ {t:'h',l:'Vizual'},
+ {id:'y_ochi',l:'Probleme de vedere',t:'multi',o:['Nu','Miopie','Hipermetropie','Altele']},
+ {id:'y_ochip',l:'Care ochi?',t:'chips',o:['Stâng','Drept','Ambii']},
+ {t:'h',l:'Auditiv'},
+ {id:'y_aud',l:'Probleme auditive',t:'text',ph:'ex.: ocluzie canal auditiv extern drept'}]},
+{id:'redflags',t:'Red flags',sub:'Orice „Da” aici: trimitem pacientul la specialistul potrivit înainte de orice tratament.',f:[
+ {id:'r_greut',l:'Scădere rapidă în greutate',t:'yn',fl:{Da:[RED,'Scădere rapidă în greutate.']}},
+ {id:'r_noapte',l:'Dureri nocturne intense',t:'yn',fl:{Da:[RED,'Dureri nocturne intense.']}},
+ {id:'r_febra',l:'Febră persistentă',t:'yn',fl:{Da:[RED,'Febră persistentă.']}},
+ {id:'r_voma',l:'Greață, vomă persistentă',t:'yn',fl:{Da:[RED,'Greață sau vomă persistentă.']}},
+ {id:'r_vertij',l:'Vertij și instabilitate frecventă',t:'yn',fl:{Da:[RED,'Vertij și instabilitate frecventă.']}},
+ {id:'r_mers',l:'Scăderea forței sau tulburări de mers recent instalate',t:'yn',fl:{Da:[RED,'Scăderea forței sau tulburări de mers recent instalate. '+NEURO]},h:'Exemplul din curs: dorsiflexie slabă atribuită unei entorse, diagnostic final SLA.'}]},
+{id:'motiv',t:'Motivul consultației',sub:'Acum întrebăm noi și pacientul răspunde.',f:[
+ {id:'v_motiv',l:'Motivul vizitei',t:'area',ph:'ex.: durere lombară de o săptămână, cu durere în fesierul drept iradiată până la picior'},
+ {id:'v_simpt',l:'Simptomul principal',t:'text',ph:'ex.: durere iradiată'},
+ {id:'v_debut',l:'Debutul',t:'chips',o:['Brusc','Progresiv']},
+ {id:'v_debutd',l:'Când și cum a început?',t:'text',ph:'ex.: brusc, dimineața'},
+ {id:'v_mod',l:'Modalitatea de apariție',t:'chips',o:['Traumatică','Netraumatică']},
+ {id:'v_event',l:'Evenimentul declanșator',t:'text',ph:'ex.: flexie anterioară'},
+ {id:'v_agr',l:'Ce agravează durerea?',t:'multi',o:['Mișcarea','Repausul','Statul în picioare','Statul așezat']},
+ {id:'v_amel',l:'Ce ameliorează durerea?',t:'multi',o:['Căldura','Frigul','Mișcarea','Repausul']},
+ {id:'v_tuse',l:'Se agravează la tuse sau strănut?',t:'yn',fl:{Da:[W,'Durere agravată la tuse sau strănut.']},p:1},
+ {id:'v_slab',l:'Există slăbiciune pe vreun membru?',t:'yn',fl:{Da:[RED,'Slăbiciune pe un membru. '+NEURO]}},
+ {id:'v_umbl',l:'Are durere când merge?',t:'yn'},
+ {id:'v_sfin',l:'Prezintă alterări sfincteriene?',t:'yn',fl:{Da:[RED,'Alterări sfincteriene: trimitere de urgență.']},p:1},
+ {id:'v_int',l:'Intensitatea durerii acum',t:'scale'},
+ {id:'v_max',l:'Săptămâna trecută: cea mai mare intensitate',t:'scale'},
+ {id:'v_min',l:'Săptămâna trecută: cea mai mică intensitate',t:'scale'},
+ {id:'v_cal',l:'Calitatea durerii',t:'multi',o:['Surdă','Acută','Ustură','Pișcă','Arde']},
+ {id:'v_note',l:'Note',t:'area'}]},
+{id:'harta',t:'Harta durerii',sub:'Apasă pe zonele cu interes maxim, apoi scrie o notă pentru fiecare.',f:[{t:'body'}]},
+{id:'concluzie',t:'După anamneză',f:[
+ {id:'z_dd',l:'Diagnostic diferențial ortopedic (teste clasice)',t:'area'},
+ {id:'z_ad',l:'Adăugiri osteopatice',t:'area'},
+ {id:'z_dec',l:'Decizie',t:'chips',o:['De competență osteopatică','Necesită informații suplimentare','Trimitere la specialist'],fl:{'Trimitere la specialist':[I,'Decizie: trimitere la specialist înainte de tratament.']}},
+ {id:'z_spec',l:'Specialist recomandat',t:'text'}]}
+];
+
+/* Harta corpului: forme simple; s = poziția pe ecran (l stânga, r dreapta, c centru) */
+const PARTS=[
+ ['e',120,38,24,28,'Cap','Cap / occiput','c'],
+ ['r',108,64,24,20,'Gât','Cervical','c'],
+ ['e',80,96,20,14,'Umăr','Umăr','l'],['e',160,96,20,14,'Umăr','Umăr','r'],
+ ['r',90,86,60,70,'Torace','Toracal','c'],
+ ['r',92,158,56,54,'Abdomen','Lombar','c'],
+ ['r',90,214,60,38,'Pelvis / inghinal','Sacru / fesier','c'],
+ ['r',54,110,20,70,'Braț','Braț','l'],['r',166,110,20,70,'Braț','Braț','r'],
+ ['r',48,184,18,70,'Antebraț / mână','Antebraț / mână','l'],['r',174,184,18,70,'Antebraț / mână','Antebraț / mână','r'],
+ ['r',92,254,26,86,'Coapsă','Coapsă','l'],['r',122,254,26,86,'Coapsă','Coapsă','r'],
+ ['e',105,350,13,10,'Genunchi','Spațiu popliteu','l'],['e',135,350,13,10,'Genunchi','Spațiu popliteu','r'],
+ ['r',95,362,20,62,'Gambă','Gambă','l'],['r',125,362,20,62,'Gambă','Gambă','r'],
+ ['e',103,436,15,9,'Gleznă / picior','Gleznă / picior','l'],['e',137,436,15,9,'Gleznă / picior','Gleznă / picior','r']];
+
+const S={};let zones={};
+const $=s=>document.querySelector(s);
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const P=f=>f.p?'<span class="p" title="Adăugat de mine, nu apare în curs">propunere</span>':'';
+const isRedVal=(f,o)=>f.fl&&f.fl[o]&&f.fl[o][0]===RED;
+const chips=(f,opts,multi)=>`<div class="chips" role="group" aria-label="${esc(f.l)}">${opts.map(o=>`<button type="button" data-id="${f.id}" data-v="${esc(o)}" data-m="${multi?1:''}" class="${isRedVal(f,o)||(f.fo&&f.fo[o]&&f.fo[o][0]===RED)?'r':''}" aria-pressed="false">${esc(o)}</button>`).join('')}</div>`;
+const sc=n=>n<=3?'#2f8f5b':n<=6?'#c98a00':'#c4261d';
+
+function field(f){
+ if(f.t==='h')return `<h3 class="grp">${esc(f.l)}</h3>`;
+ if(f.t==='note')return `<div class="note">${esc(f.l)}</div>`;
+ if(f.t==='body')return bodyHTML();
+ const lab=`<label for="${f.id}">${esc(f.l)}${P(f)}</label>`, lb=`<div class="lb">${esc(f.l)}${P(f)}</div>`;
+ const hint=f.h?`<div class="hint">${esc(f.h)}</div>`:'';
+ let ctl;
+ switch(f.t){
+  case 'yn':return `<div class="f" id="f-${f.id}">${lb}${chips(f,YN)}${hint}</div>`;
+  case 'chips':return `<div class="f" id="f-${f.id}">${lb}${chips(f,f.o)}${hint}</div>`;
+  case 'multi':return `<div class="f" id="f-${f.id}">${lb}${chips(f,f.o,1)}${hint}</div>`;
+  case 'text':ctl=`<input id="${f.id}" data-id="${f.id}" placeholder="${esc(f.ph||'')}">`;break;
+  case 'area':return `<div class="f full" id="f-${f.id}">${lab}<textarea id="${f.id}" data-id="${f.id}" placeholder="${esc(f.ph||'')}"></textarea>${hint}</div>`;
+  case 'num':ctl=`<div class="num"><input id="${f.id}" data-id="${f.id}" type="number" inputmode="decimal" min="0"><span>${esc(f.u)}</span></div>`;break;
+  case 'date':ctl=`<div class="num"><input id="${f.id}" data-id="${f.id}" type="date" style="max-width:190px"><span class="calc" id="varsta"></span></div>`;break;
+  case 'calc':return `<div class="f" id="f-${f.id}">${lb}<span class="calc" id="imc">completează greutatea și înălțimea</span></div>`;
+  case 'bp':ctl=`<div class="num"><input id="d_tas" data-id="d_tas" type="number" inputmode="numeric" aria-label="Sistolică" placeholder="sist."><span>/</span><input id="d_tad" data-id="d_tad" type="number" inputmode="numeric" aria-label="Diastolică" placeholder="diast."><span>mmHg</span></div>`;break;
+  case 'scale':return `<div class="f" id="f-${f.id}">${lb}<div class="scale" role="group" aria-label="${esc(f.l)}">${Array.from({length:11},(_,i)=>`<button type="button" data-id="${f.id}" data-v="${i}" data-s="${sc(i)}" aria-pressed="false">${i}</button>`).join('')}</div>${hint}</div>`;
+ }
+ return `<div class="f" id="f-${f.id}">${f.t==='bp'?lb:lab}${ctl}${hint}</div>`;
+}
+
+function bodyHTML(){
+ const view=(v,title,leftSide,rightSide)=>`<figure><svg viewBox="0 0 240 460" role="group" aria-label="${title}">
+  <text x="22" y="20">${leftSide}</text><text x="206" y="20">${rightSide}</text>
+  ${PARTS.map((p,i)=>{const side=p[7]==='c'?'':(p[7]==='l'?(v==='F'?' dreapta':' stânga'):(v==='F'?' stânga':' dreapta'));
+   const name=(v==='F'?p[5]:p[6])+side, k=v+i;
+   const attrs=`class="pt" data-k="${k}" data-n="${esc((v==='F'?'Față: ':'Spate: ')+name)}" tabindex="0" role="button" aria-pressed="false"`;
+   return p[0]==='e'?`<ellipse ${attrs} cx="${p[1]}" cy="${p[2]}" rx="${p[3]}" ry="${p[4]}"><title>${esc(name)}</title></ellipse>`
+    :`<rect ${attrs} x="${p[1]}" y="${p[2]}" width="${p[3]}" height="${p[4]}" rx="9"><title>${esc(name)}</title></rect>`}).join('')}
+ </svg><figcaption>${title}</figcaption></figure>`;
+ return `<div class="body">${view('F','Față','D','S')}${view('B','Spate','S','D')}</div><div id="zones"></div>`;
+}
+
+$('#main').innerHTML=SECTIONS.map(s=>`<section id="${s.id}"><h2>${esc(s.t)}</h2>${s.sub?`<p class="sub">${esc(s.sub)}</p>`:''}${s.f.map(field).join('')}</section>`).join('');
+
+/* ---- state ---- */
+document.addEventListener('click',e=>{
+ const b=e.target.closest('.chips button,.scale button');
+ if(b){const id=b.dataset.id,v=b.dataset.v;
+  if(b.dataset.m){const set=S[id]||(S[id]=new Set());
+   if(set.has(v))set.delete(v);else{if(v==='Nu')set.clear();else set.delete('Nu');set.add(v)}}
+  else S[id]=S[id]===v?undefined:v;
+  paint(id);update();return}
+ const pt=e.target.closest('.pt');if(pt)toggleZone(pt);
+ const x=e.target.closest('.x');if(x){delete zones[x.dataset.k];renderZones();}
+ const al=e.target.closest('.al');if(al){const t=document.getElementById(al.dataset.t);if(t)t.scrollIntoView({block:'center'})}
+});
+document.addEventListener('keydown',e=>{const pt=e.target.closest&&e.target.closest('.pt');if(pt&&(e.key==='Enter'||e.key===' ')){e.preventDefault();toggleZone(pt)}});
+document.addEventListener('input',e=>{const id=e.target.dataset.id;
+ if(id){S[id]=e.target.value;update()}
+ const zk=e.target.dataset.z;if(zk&&zones[zk])zones[zk].note=e.target.value});
+
+function paint(id){
+ document.querySelectorAll(`[data-id="${id}"]`).forEach(b=>{
+  if(b.tagName!=='BUTTON')return;
+  const v=S[id],on=v instanceof Set?v.has(b.dataset.v):v===b.dataset.v;
+  b.setAttribute('aria-pressed',on);
+  if(b.dataset.s)b.style.background=on?b.dataset.s:'';
+ })}
+
+function toggleZone(pt){const k=pt.dataset.k;
+ if(zones[k])delete zones[k];else zones[k]={n:pt.dataset.n,note:''};renderZones()}
+function renderZones(){
+ document.querySelectorAll('.pt').forEach(p=>{const on=!!zones[p.dataset.k];p.classList.toggle('sel',on);p.setAttribute('aria-pressed',on)});
+ const ks=Object.keys(zones);
+ $('#zones').innerHTML=ks.length?ks.map(k=>`<div class="z"><b>${esc(zones[k].n)}</b><input data-z="${k}" value="${esc(zones[k].note)}" placeholder="Notă (ex.: arsură, iradiere, de când)" aria-label="Notă pentru ${esc(zones[k].n)}"><button type="button" class="x" data-k="${k}" aria-label="Șterge zona">×</button></div>`).join('')
+  :'<p class="legend">Nicio zonă marcată încă.</p>';
+}
+
+/* ---- computed + alerts ---- */
+function ageFrom(d){if(!d)return null;const [y,m,dd]=d.split('-').map(Number);const n=new Date();
+ let a=n.getFullYear()-y;if(n.getMonth()+1<m||(n.getMonth()+1===m&&n.getDate()<dd))a--;return a>=0&&a<130?a:null}
+
+function update(){
+ const out=[];
+ for(const s of SECTIONS)for(const f of s.f){
+  const v=S[f.id];if(v==null)continue;
+  if(f.fl&&typeof v==='string'&&f.fl[v])out.push({l:f.fl[v][0],m:f.fl[v][1],t:'f-'+f.id,s:s.id});
+  if(f.fo&&v instanceof Set)for(const o of v)if(f.fo[o])out.push({l:f.fo[o][0],m:f.fo[o][1],t:'f-'+f.id,s:s.id});
+ }
+ const age=ageFrom(S.d_nast);$('#varsta').textContent=age!=null?age+' ani':'';
+ if(age!=null&&age<18&&S.c_minor!=='Da')out.push({l:I,m:'Din data nașterii reiese că pacientul e minor: consimțământul se semnează de părinte.',t:'f-c_minor',s:'consimtamant'});
+ const g=+S.d_greut,h=+S.d_inalt/100;
+ $('#imc').textContent=g>0&&h>0?(g/h/h).toFixed(1)+' kg/m²':'completează greutatea și înălțimea';
+ const ts=+S.d_tas,td=+S.d_tad;
+ if(ts>=140||td>=90)out.push({l:W,m:`TA crescută (${ts||'?'}/${td||'?'} mmHg). Dacă acuză cefalee, de luat în calcul hipertensiunea.`,t:'f-d_ta',s:'date',p:1});
+ if(S.y_dif==='Da'&&S.m_cls&&S.m_cls.has('Statine'))out.push({l:W,m:'Dureri difuze la un pacient care ia statine: posibilă legătură.',t:'f-y_dif',s:'sisteme'});
+ if(S.s_somn!==undefined&&S.s_somn!==''&&+S.s_somn<6)out.push({l:I,m:`Doarme puțin (${+S.s_somn} ore). Somnul e cel mai important.`,t:'f-s_somn',s:'stil',p:1});
+
+ /* highlight fields */
+ document.querySelectorAll('.f').forEach(el=>el.classList.remove('on-red','on-warn'));
+ out.forEach(a=>{const el=document.getElementById(a.t);if(el&&a.l!==I)el.classList.add(a.l===RED?'on-red':'on-warn')});
+
+ const ord={red:0,warn:1,info:2},lbl={red:'Red flag',warn:'Atenție',info:'De reținut'};
+ out.sort((a,b)=>ord[a.l]-ord[b.l]);
+ const nRed=out.filter(a=>a.l===RED).length;
+ $('#alerts').innerHTML=(nRed?`<div class="al"><b>${nRed} red flag${nRed>1?'s':''}</b>Trimite pacientul la specialistul potrivit înainte de orice tratament.</div>`:'')+
+  (out.length?out.map(a=>`<button type="button" class="al ${a.l===W?'w':a.l===I?'i':''}" data-t="${a.t}"><b>${lbl[a.l]}</b>${esc(a.m)}</button>`).join('')
+  :'<p class="empty">Nimic de semnalat încă. Semnalele apar aici pe măsură ce completezi.</p>');
+
+ $('#nav').innerHTML=SECTIONS.map(s=>{const r=out.filter(a=>a.s===s.id&&a.l===RED).length,w=out.filter(a=>a.s===s.id&&a.l===W).length;
+  return `<a href="#${s.id}">${esc(s.t)}${r?`<i>${r}</i>`:w?`<i class="w">${w}</i>`:''}</a>`}).join('');
+}
+
+$('#reset').addEventListener('click',()=>{
+ const b=$('#reset');
+ if(b.dataset.c!=='1'){b.dataset.c='1';b.textContent='Sigur? Apasă din nou';setTimeout(()=>{b.dataset.c='';b.textContent='Golește fișa'},3000);return}
+ for(const k in S)delete S[k];zones={};
+ document.querySelectorAll('input,textarea').forEach(i=>i.value='');
+ document.querySelectorAll('.chips button,.scale button').forEach(x=>{x.setAttribute('aria-pressed','false');x.style.background=''});
+ b.dataset.c='';b.textContent='Golește fișa';renderZones();update();window.scrollTo(0,0);
+});
+
+renderZones();update();
+}
+</script>
+</body>
+</html>
